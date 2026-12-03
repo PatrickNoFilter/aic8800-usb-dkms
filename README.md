@@ -1,11 +1,33 @@
 # AIC8800 USB WiFi/Bluetooth driver for OU Linux / Debian
 
-DKMS driver for the AIC8800 (aicsemi, `a69c:8800` -> `a69c:8801`) USB WiFi/Bluetooth
-dongle, based on the vendor SDK 5.0 as packaged by
-[radxa-pkg/aic8800](https://github.com/radxa-pkg/aic8800). Tested on OU Linux
-(Debian 13) with kernel 6.12.118: WiFi (2.4 GHz + 5 GHz) and Bluetooth working.
+DKMS drivers for the AIC8800 (aicsemi, `a69c:8800` -> `a69c:8801`) USB
+WiFi/Bluetooth dongle, tested on OU Linux (Debian 13) with kernel 6.12.118.
+Two driver variants are packaged:
+
+- **goecho (SDK 6.4.3.0)** — recommended. 2.4 GHz and 5 GHz station mode and
+  Bluetooth all work on the AIC8800 U03 revision. Source in `goecho/`, from
+  [goecho/aic8800_linux_drvier](https://github.com/goecho/aic8800_linux_drvier)
+  with two small patches for Debian 6.12.118's backported cfg80211 `link_id`
+  API.
+- **radxa (SDK 5.0)** — the original packaging from
+  [radxa-pkg/aic8800](https://github.com/radxa-pkg/aic8800) (repo root).
+  Brings the dongle up and 2.4 GHz works, but 5 GHz station-mode association
+  fails in firmware on U03 (`SM_CONNECT_IND status_code:1`); 5 GHz AP mode
+  works. Kept for reference/rollback.
 
 ## Install (release .debs)
+
+goecho (recommended):
+
+```
+sudo apt install ./aic8800-goecho-firmware_*_all.deb ./aic8800-goecho-dkms_*_all.deb
+```
+
+DKMS builds `aic_load_fw` and `aic8800_fdrv` for your kernel and rebuilds them
+on kernel updates. Firmware goes to `/lib/firmware/aic8800/`; the firmware
+package also installs the USB-autosuspend udev rule below.
+
+radxa SDK 5.0:
 
 ```
 sudo apt install ./aic8800-firmware_*_all.deb ./aic8800-usb-dkms_*_all.deb
@@ -25,9 +47,18 @@ sudo udevadm control --reload-rules
 
 ## Build from source
 
+radxa SDK 5.0 (repo root):
+
 ```
 sudo apt install debhelper devscripts dh-exec dkms quilt fakeroot dpkg-dev build-essential
 dpkg-buildpackage -us -uc -b -d
+```
+
+goecho SDK 6.4.3.0:
+
+```
+sudo apt install debhelper dh-sequence-dkms dkms build-essential
+cd goecho && dpkg-buildpackage -us -uc -A
 ```
 
 ## Known quirks
@@ -36,6 +67,12 @@ dpkg-buildpackage -us -uc -b -d
   answering USB setup packets (descriptor reads time out, `-110`/`-71`).
   Software resets do not revive it; unplug the dongle for ~5 seconds and
   replug it.
+- **5 GHz with the radxa driver:** on the U03 revision the SDK 5.0 firmware
+  rejects 5 GHz station association (status 1) on every channel, while 5 GHz
+  AP mode works. Use the goecho driver for 5 GHz station mode. If association
+  succeeds but the 4-way handshake times out (reason 15, AP retransmits EAPOL
+  message 1), check the stored PSK first — a wrong password looks exactly
+  like that.
 - **MAC address:** on some units the driver cannot read the MAC from efuse
   (`no mac address in efuse!`) and generates one, which may change between
   replugs. Pin it with a systemd `.link` file or NetworkManager
