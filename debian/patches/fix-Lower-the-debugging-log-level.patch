@@ -12,11 +12,11 @@ Signed-off-by: Feng Zhang <feng@radxa.com>
  .../driver_fw/drivers/aic8800/aic_load_fw/aic_bluetooth_main.c  | 2 +-
  5 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/src/PCIE/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c b/src/PCIE/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
-index b757b7e..ece06fe 100644
---- a/src/PCIE/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
-+++ b/src/PCIE/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
-@@ -530,7 +530,7 @@ static const int rwnx_hwq2uapsd[NL80211_NUM_ACS] = {
+Index: aic8800-build/src/PCIE/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
+===================================================================
+--- aic8800-build.orig/src/PCIE/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
++++ aic8800-build/src/PCIE/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
+@@ -530,7 +530,7 @@ static const int rwnx_hwq2uapsd[NL80211_
  #endif
  
  extern uint8_t scanning;
@@ -25,10 +25,10 @@ index b757b7e..ece06fe 100644
  module_param(aicwf_dbg_level, int, 0660);
  #ifdef CONFIG_DYNAMIC_PWR
  int dynamic_pwr = 1;
-diff --git a/src/SDIO/driver_fw/driver/aic8800/aic8800_bsp/aic_bsp_main.c b/src/SDIO/driver_fw/driver/aic8800/aic8800_bsp/aic_bsp_main.c
-index 653a021..9a36d28 100644
---- a/src/SDIO/driver_fw/driver/aic8800/aic8800_bsp/aic_bsp_main.c
-+++ b/src/SDIO/driver_fw/driver/aic8800/aic8800_bsp/aic_bsp_main.c
+Index: aic8800-build/src/SDIO/driver_fw/driver/aic8800/aic8800_bsp/aic_bsp_main.c
+===================================================================
+--- aic8800-build.orig/src/SDIO/driver_fw/driver/aic8800/aic8800_bsp/aic_bsp_main.c
++++ aic8800-build/src/SDIO/driver_fw/driver/aic8800/aic8800_bsp/aic_bsp_main.c
 @@ -15,7 +15,7 @@
  #define DRV_AUTHOR            "AICSemi"
  #define DRV_VERS_MOD          "1.0"
@@ -38,11 +38,11 @@ index 653a021..9a36d28 100644
  
  struct semaphore aicbsp_probe_semaphore;
  
-diff --git a/src/SDIO/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c b/src/SDIO/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
-index f330e38..9dda0d8 100644
---- a/src/SDIO/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
-+++ b/src/SDIO/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
-@@ -535,7 +535,7 @@ static const int rwnx_hwq2uapsd[NL80211_NUM_ACS] = {
+Index: aic8800-build/src/SDIO/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
+===================================================================
+--- aic8800-build.orig/src/SDIO/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
++++ aic8800-build/src/SDIO/driver_fw/driver/aic8800/aic8800_fdrv/rwnx_main.c
+@@ -535,7 +535,7 @@ static const int rwnx_hwq2uapsd[NL80211_
  
  
  extern uint8_t scanning;
@@ -51,11 +51,11 @@ index f330e38..9dda0d8 100644
  module_param(aicwf_dbg_level, int, 0660);
  #ifdef CONFIG_DYNAMIC_PWR
  int dynamic_pwr = 1;
-diff --git a/src/USB/driver_fw/drivers/aic8800/aic8800_fdrv/rwnx_main.c b/src/USB/driver_fw/drivers/aic8800/aic8800_fdrv/rwnx_main.c
-index 06d6096..972b731 100644
---- a/src/USB/driver_fw/drivers/aic8800/aic8800_fdrv/rwnx_main.c
-+++ b/src/USB/driver_fw/drivers/aic8800/aic8800_fdrv/rwnx_main.c
-@@ -548,7 +548,7 @@ static const int rwnx_hwq2uapsd[NL80211_NUM_ACS] = {
+Index: aic8800-build/src/USB/driver_fw/drivers/aic8800/aic8800_fdrv/rwnx_main.c
+===================================================================
+--- aic8800-build.orig/src/USB/driver_fw/drivers/aic8800/aic8800_fdrv/rwnx_main.c
++++ aic8800-build/src/USB/driver_fw/drivers/aic8800/aic8800_fdrv/rwnx_main.c
+@@ -548,7 +548,7 @@ static const int rwnx_hwq2uapsd[NL80211_
  struct semaphore aicwf_deinit_sem;
  atomic_t aicwf_deinit_atomic;
  
@@ -64,10 +64,10 @@ index 06d6096..972b731 100644
  module_param(aicwf_dbg_level, int, 0660);
  #ifdef CONFIG_DYNAMIC_PWR
  int dynamic_pwr = 1;
-diff --git a/src/USB/driver_fw/drivers/aic8800/aic_load_fw/aic_bluetooth_main.c b/src/USB/driver_fw/drivers/aic8800/aic_load_fw/aic_bluetooth_main.c
-index 54fde6c..bf3dd49 100644
---- a/src/USB/driver_fw/drivers/aic8800/aic_load_fw/aic_bluetooth_main.c
-+++ b/src/USB/driver_fw/drivers/aic8800/aic_load_fw/aic_bluetooth_main.c
+Index: aic8800-build/src/USB/driver_fw/drivers/aic8800/aic_load_fw/aic_bluetooth_main.c
+===================================================================
+--- aic8800-build.orig/src/USB/driver_fw/drivers/aic8800/aic_load_fw/aic_bluetooth_main.c
++++ aic8800-build/src/USB/driver_fw/drivers/aic8800/aic_load_fw/aic_bluetooth_main.c
 @@ -20,7 +20,7 @@ int adap_test = 0;
  char paringid[100];
  int n_para = 1;
