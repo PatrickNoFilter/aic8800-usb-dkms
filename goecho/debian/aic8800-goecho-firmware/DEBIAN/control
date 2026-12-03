@@ -1,0 +1,12 @@
+Package: aic8800-goecho-firmware
+Source: aic8800-goecho
+Version: 6.4.3.0
+Architecture: all
+Maintainer: Patrisius <patrisius.wr@gmail.com>
+Installed-Size: 3509
+Section: misc
+Priority: optional
+Description: firmware for Aicsemi AIC8800 USB Wi-Fi (goecho driver path)
+ AIC8800 U03 firmware set installed to /lib/firmware/aic8800/, the path
+ the goecho driver requests, plus a udev rule disabling USB autosuspend
+ for the dongle.

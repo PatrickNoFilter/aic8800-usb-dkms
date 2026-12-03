@@ -1,0 +1,18 @@
+Package: aic8800-goecho-dkms
+Source: aic8800-goecho
+Version: 6.4.3.0
+Architecture: all
+Maintainer: Patrisius <patrisius.wr@gmail.com>
+Installed-Size: 2396
+Depends: aic8800-goecho-firmware (= 6.4.3.0), dkms (>= 2.1.0.0)
+Conflicts: aic8800-usb-dkms
+Section: misc
+Priority: optional
+Description: dkms sources for Aicsemi AIC8800 USB Wi-Fi driver (goecho, SDK 6.4.3.0)
+ DKMS source for the AIC8800 (a69c:8800 -> a69c:8801) USB Wi-Fi/Bluetooth
+ dongle, from the goecho/aic8800_linux_drvier driver (vendor SDK 6.4.3.0
+ lineage) with two small patches for Debian 6.12.118's backported cfg80211
+ link_id API. Unlike the SDK 5.0 driver, 5 GHz station-mode association
+ works on the AIC8800 U03 revision.
+ .
+ Modules: aic_load_fw, aic8800_fdrv (Bluetooth via the load_fw BT path).

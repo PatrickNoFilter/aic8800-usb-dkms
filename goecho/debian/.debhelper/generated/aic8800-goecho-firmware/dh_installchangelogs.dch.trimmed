@@ -1,0 +1,9 @@
+aic8800-goecho (6.4.3.0) noble; urgency=medium
+
+  * Initial packaging of the goecho AIC8800 USB driver (SDK 6.4.3.0).
+  * Patch start_radar_detection version guard and RWNX_CAC_LINK_ID_ARG
+    for Debian 6.12.118's backported cfg80211 link_id API.
+  * Firmware package installs the U03 set to /lib/firmware/aic8800/
+    and the USB autosuspend udev rule.
+
+ -- Patrisius <patrisius.wr@gmail.com>  Thu, 03 Dec 2026 17:00:00 +0700

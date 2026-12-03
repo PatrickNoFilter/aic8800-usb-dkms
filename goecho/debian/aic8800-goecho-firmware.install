@@ -1,0 +1,2 @@
+fw/aic8800/* lib/firmware/aic8800/
+packaging/99-aic8800-no-autosuspend.rules etc/udev/rules.d/

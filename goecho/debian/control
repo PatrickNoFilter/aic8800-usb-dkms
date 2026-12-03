@@ -1,0 +1,28 @@
+Source: aic8800-goecho
+Maintainer: Patrisius <patrisius.wr@gmail.com>
+Section: misc
+Priority: optional
+Standards-Version: 4.6.0
+Build-Depends: debhelper-compat (= 13),
+               dh-sequence-dkms,
+
+Package: aic8800-goecho-dkms
+Architecture: all
+Depends: aic8800-goecho-firmware (= ${binary:Version}),
+         ${misc:Depends},
+Conflicts: aic8800-usb-dkms,
+Description: dkms sources for Aicsemi AIC8800 USB Wi-Fi driver (goecho, SDK 6.4.3.0)
+ DKMS source for the AIC8800 (a69c:8800 -> a69c:8801) USB Wi-Fi/Bluetooth
+ dongle, from the goecho/aic8800_linux_drvier driver (vendor SDK 6.4.3.0
+ lineage) with two small patches for Debian 6.12.118's backported cfg80211
+ link_id API. Unlike the SDK 5.0 driver, 5 GHz station-mode association
+ works on the AIC8800 U03 revision.
+ .
+ Modules: aic_load_fw, aic8800_fdrv (Bluetooth via the load_fw BT path).
+
+Package: aic8800-goecho-firmware
+Architecture: all
+Description: firmware for Aicsemi AIC8800 USB Wi-Fi (goecho driver path)
+ AIC8800 U03 firmware set installed to /lib/firmware/aic8800/, the path
+ the goecho driver requests, plus a udev rule disabling USB autosuspend
+ for the dongle.

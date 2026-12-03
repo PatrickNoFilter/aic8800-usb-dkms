@@ -1,0 +1,17 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: aic8800_linux_drvier
+Source: https://github.com/goecho/aic8800_linux_drvier
+
+Files: drivers/*
+Copyright: AICSemi / goecho contributors
+License: GPL-2.0
+ Driver sources are GPL-2.0; see drivers/aic8800/*/LICENSE or file headers.
+
+Files: fw/*
+Copyright: AICSemi
+License: proprietary-firmware
+ Vendor firmware binaries, redistributed for use with the hardware.
+
+Files: debian/*
+Copyright: 2026 Patrisius
+License: GPL-2.0
