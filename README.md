@@ -82,6 +82,52 @@ cd goecho && dpkg-buildpackage -us -uc -A
   because the vendor sources use CRLF line endings and the original hunks
   did not apply.
 
+## Troubleshooting: Wi-Fi missing after a kernel update
+
+Symptom: the dongle is still on the USB bus (`lsusb` shows
+`a69c:8800 aicsemi AIC Wlan`) but there is no `wlan0` interface and
+NetworkManager shows no Wi-Fi device.
+
+Cause: the kernel was updated and DKMS could not rebuild the AIC8800 module
+because the kernel headers for the new kernel were not installed.
+
+Quick fix:
+
+```
+./fix-aic8800.sh
+```
+
+Or run the steps manually:
+
+```
+sudo apt install linux-headers-$(uname -r)
+sudo dkms autoinstall -k $(uname -r)
+sudo modprobe aic8800_fdrv        # or aic8800_fdrv_usb for the radxa SDK 5.0 build
+sudo rfkill unblock wifi
+nmcli radio wifi on
+```
+
+Check the result:
+
+```
+dkms status                      # aic8800 ... installed for the running kernel
+ip -brief link                   # wlan0 should appear
+nmcli device status
+```
+
+If `dkms status` has no entry for the running kernel, the module was not
+rebuilt - check that `linux-headers-$(uname -r)` is installed.
+
+To prevent this on future kernel updates, install the headers meta package:
+
+```
+sudo apt install linux-headers-amd64
+```
+
+If `wlan0` exists but is stuck `DOWN` with `Operation not possible due to
+RF-kill`, the radio is soft-blocked: `sudo rfkill unblock wifi` (check with
+`rfkill list`).
+
 ## Credits
 
 Driver: aicsemi AIC8800 SDK 5.0. Packaging and kernel-compat patches:
